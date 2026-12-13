@@ -1,17 +1,20 @@
-# Core data / numerics
-numpy>=1.26,<3.0
-pandas>=2.1,<3.0
-scipy>=1.11,<2.0
+# Yield-curve analytics notebook - Python 3.10+
+# Lower bounds for numpy, scipy and pandas are the versions the notebook was last run and verified with.
 
-# Modeling
-scikit-learn>=1.3,<2.0
+# Core (required)
+numpy>=2.4
+scipy>=1.18
+pandas>=3.0
+matplotlib>=3.8
+requests>=2.31
+jinja2>=3.1          # needed by pandas DataFrame.style (data-health and integrity tables)
 
-# Visualization
-matplotlib>=3.8,<4.0
-seaborn>=0.13,<1.0
+# Notebook environment
+jupyterlab>=4.0      # or: notebook>=7.0
+ipykernel>=6.29
+ipython>=8.0
 
-# Explainability
-shap>=0.44,<1.0
-
-# Data acquisition
-requests>=2.31,<3.0
+# Optional: the notebook detects these and falls back gracefully if they're missing
+numba>=0.60          # JIT-compiles the fast Kalman likelihood; without it the same code runs in plain NumPy (slower backtest)
+ipywidgets>=8.1      # interactive date picker for the curve snapshot; skipped if not installed
+papermill>=2.6       # only to rerun with different parameters from the command line (parameters cell is tagged)
