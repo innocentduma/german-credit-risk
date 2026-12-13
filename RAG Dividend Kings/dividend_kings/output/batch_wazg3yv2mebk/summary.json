@@ -1,0 +1,13 @@
+{
+  "batch_id": "batch_wazg3yv2mebk",
+  "requested": 276,
+  "batch_status": "completed",
+  "api_completed_urls": 276,
+  "saved_markdown": 276,
+  "missing_markdown": 0,
+  "tickers_missing_a_statement": [],
+  "resumed": false,
+  "scrape_seconds": 975.43,
+  "download_seconds": 7.9,
+  "total_seconds": 990.86
+}
