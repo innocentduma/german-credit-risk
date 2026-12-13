@@ -1,0 +1,676 @@
+{
+  "quality": {
+    "n_raw": 244,
+    "n_after_dedup": 243,
+    "duplicates_removed": 1,
+    "missing": {
+      "total_bill": 0,
+      "tip": 0,
+      "sex": 0,
+      "smoker": 0,
+      "day": 0,
+      "time": 0,
+      "size": 0,
+      "tip_pct": 0,
+      "tip_per_person": 0,
+      "bill_per_person": 0
+    },
+    "dtypes": {
+      "total_bill": "float64",
+      "tip": "float64",
+      "sex": "str",
+      "smoker": "str",
+      "day": "category",
+      "time": "str",
+      "size": "int64",
+      "tip_pct": "float64",
+      "tip_per_person": "float64",
+      "bill_per_person": "float64"
+    }
+  },
+  "kpis": {
+    "total_revenue": 4814.77,
+    "total_tips": 729.5799999999999,
+    "avg_transaction_value": 19.813868312757204,
+    "avg_tip_amount": 3.00238683127572,
+    "avg_tip_pct_transaction": 16.083120899771604,
+    "weighted_tip_pct": 15.152956423671323,
+    "n_transactions": 243,
+    "avg_party_size": 2.57201646090535,
+    "total_guests": 625,
+    "median_tip_pct": 15.521855486173058,
+    "std_tip_pct": 6.119661584179558
+  },
+  "insights": {
+    "highest_revenue_weekday": "Sat",
+    "highest_revenue_weekday_value": 1778.4,
+    "highest_avg_tiprate_weekday": "Fri",
+    "highest_avg_tiprate_value": 16.991302873347887,
+    "highest_revenue_period": "Dinner",
+    "highest_revenue_period_value": 3660.3,
+    "most_profitable_party_size_by_revenue": 2,
+    "party_size_revenue": 2552.89,
+    "by_day": {
+      "revenue": {
+        "Thur": 1083.33,
+        "Fri": 325.88,
+        "Sat": 1778.4,
+        "Sun": 1627.16
+      },
+      "avg_tip_pct": {
+        "Thur": 16.14,
+        "Fri": 16.99,
+        "Sat": 15.32,
+        "Sun": 16.69
+      },
+      "n": {
+        "Thur": 61,
+        "Fri": 19,
+        "Sat": 87,
+        "Sun": 76
+      }
+    },
+    "by_time": {
+      "revenue": {
+        "Dinner": 3660.3,
+        "Lunch": 1154.47
+      },
+      "avg_tip": {
+        "Dinner": 3.1,
+        "Lunch": 2.74
+      },
+      "avg_tip_pct": {
+        "Dinner": 15.95,
+        "Lunch": 16.43
+      }
+    },
+    "by_size": {
+      "revenue": {
+        "1": 28.97,
+        "2": 2552.89,
+        "3": 884.55,
+        "4": 1058.7,
+        "5": 150.34,
+        "6": 139.32
+      },
+      "avg_tip_pct": {
+        "1": 21.73,
+        "2": 16.58,
+        "3": 15.22,
+        "4": 14.59,
+        "5": 14.15,
+        "6": 15.62
+      },
+      "n": {
+        "1": 4,
+        "2": 155,
+        "3": 38,
+        "4": 37,
+        "5": 5,
+        "6": 4
+      }
+    }
+  },
+  "univariate": {
+    "total_bill": {
+      "mean": 19.813868312757204,
+      "median": 17.81,
+      "std": 8.910070809697668,
+      "min": 3.07,
+      "max": 50.81,
+      "q25": 13.379999999999999,
+      "q75": 24.174999999999997,
+      "iqr": 10.794999999999998,
+      "skewness": 1.1273625781584489,
+      "kurtosis": 1.20581980781144,
+      "n": 243
+    },
+    "tip": {
+      "mean": 3.00238683127572,
+      "median": 2.92,
+      "std": 1.3850020372301453,
+      "min": 1.0,
+      "max": 10.0,
+      "q25": 2.0,
+      "q75": 3.575,
+      "iqr": 1.5750000000000002,
+      "skewness": 1.4598015326171103,
+      "kurtosis": 3.6313188146979307,
+      "n": 243
+    },
+    "tip_pct": {
+      "mean": 16.083120899771604,
+      "median": 15.521855486173058,
+      "std": 6.119661584179558,
+      "min": 3.563813585135547,
+      "max": 71.0344827586207,
+      "q25": 12.883280804184334,
+      "q75": 19.174638374984113,
+      "iqr": 6.291357570799779,
+      "skewness": 3.3412921118850236,
+      "kurtosis": 27.007072524906295,
+      "n": 243
+    },
+    "tip_per_person": {
+      "mean": 1.2136371742112482,
+      "median": 1.115,
+      "std": 0.4925291335128553,
+      "min": 0.4,
+      "max": 3.3333333333333335,
+      "q25": 0.86,
+      "q75": 1.5,
+      "iqr": 0.64,
+      "skewness": 1.0871966697414628,
+      "kurtosis": 1.6229511705409498,
+      "n": 243
+    },
+    "size": {
+      "mean": 2.57201646090535,
+      "median": 2.0,
+      "std": 0.9523561732459419,
+      "min": 1.0,
+      "max": 6.0,
+      "q25": 2.0,
+      "q75": 3.0,
+      "iqr": 1.0,
+      "skewness": 1.4416130874376414,
+      "kurtosis": 1.7115061951982486,
+      "n": 243
+    }
+  },
+  "outliers": {
+    "total_bill": {
+      "iqr_bounds": [
+        -2.8124999999999964,
+        40.36749999999999
+      ],
+      "n_iqr_outliers": 9,
+      "n_zscore_outliers": 4,
+      "max_value": 50.81,
+      "max_tip_pct_row": null
+    },
+    "tip": {
+      "iqr_bounds": [
+        -0.36250000000000027,
+        5.9375
+      ],
+      "n_iqr_outliers": 8,
+      "n_zscore_outliers": 3,
+      "max_value": 10.0,
+      "max_tip_pct_row": null
+    },
+    "tip_pct": {
+      "iqr_bounds": [
+        3.4462444479846663,
+        28.611674731183783
+      ],
+      "n_iqr_outliers": 4,
+      "n_zscore_outliers": 2,
+      "max_value": 71.0344827586207,
+      "max_tip_pct_row": {
+        "total_bill": 7.25,
+        "tip": 5.15,
+        "tip_pct": 71.0344827586207,
+        "size": 2,
+        "day": "Sun",
+        "time": "Dinner"
+      }
+    },
+    "influence": {
+      "mean_tip_pct_all": 16.083120899771604,
+      "mean_tip_pct_excl_extreme": 15.748951158585944,
+      "n_extreme_removed": 2
+    }
+  },
+  "hypothesis_tests": {
+    "H1_weekday_tip_pct": {
+      "null": "Mean tip percentage is equal across weekdays",
+      "alternative": "At least one weekday has a different mean tip percentage",
+      "test": "Kruskal-Wallis + One-way ANOVA",
+      "kruskal_H": 1.8486483301548755,
+      "kruskal_p": 0.6044061618348358,
+      "anova_F": 0.845191604277097,
+      "anova_p": 0.47034495616894645,
+      "eta_squared": 0.010497728190955463,
+      "significant_at_05": false,
+      "interpretation": "No statistically significant difference in tip percentage across weekdays (Kruskal-Wallis p=0.604, ANOVA p=0.470). Observed variation is consistent with sampling noise given the sample size."
+    },
+    "H2_lunch_vs_dinner": {
+      "null": "Mean tip percentage is equal for Lunch and Dinner",
+      "alternative": "Mean tip percentage differs between Lunch and Dinner",
+      "test": "Welch t-test + Mann-Whitney U",
+      "welch_t": 0.6711152478643732,
+      "welch_p": 0.5029358448103206,
+      "mannwhitney_U": 6490.5,
+      "mannwhitney_p": 0.22510013421804098,
+      "cohens_d": 0.08558812069182227,
+      "mean_diff_lunch_minus_dinner": 0.4763598700882099,
+      "ci_95_diff": [
+        -0.9148547511620251,
+        1.8675744913384449
+      ],
+      "lunch_mean": 16.428138748065944,
+      "dinner_mean": 15.951778877977734,
+      "significant_at_05": false,
+      "interpretation": "No statistically significant difference (Welch p=0.503, MW p=0.225). Lunch mean tip%=16.43, Dinner=15.95. Cohen's d=0.086 (negligible)."
+    },
+    "H3_smoker": {
+      "null": "Mean tip percentage equal for smoking and non-smoking parties",
+      "alternative": "Mean tip percentage differs by smoking status",
+      "welch_t": 0.4180291601332523,
+      "welch_p": 0.6767020780723452,
+      "mannwhitney_p": 0.5597065299787805,
+      "cohens_d": 0.05944520607878718,
+      "smoker_mean": 16.32976738846032,
+      "nonsmoker_mean": 15.932846217921526,
+      "significant_at_05": false,
+      "interpretation": "No significant difference (p\u22480.560). Smoker mean=16.33%, Non-smoker=15.93%."
+    },
+    "H4_party_size_tip_per_person": {
+      "null": "No association between party size and tip per person",
+      "spearman_rho": -0.2638542015868932,
+      "spearman_p": 3.100799173882994e-05,
+      "kruskal_H": 17.901526193159484,
+      "kruskal_p": 0.003072385528255321,
+      "significant_at_05": true,
+      "interpretation": "Spearman \u03c1=-0.264 (p=0.000). Significant negative association: larger parties tip less per person."
+    },
+    "H5_sex_category": {
+      "null": "Mean tip percentage equal across recorded sex categories",
+      "note": "Recorded sex is a server/party category variable; does not identify tip recipient identity.",
+      "welch_p": 0.24944039830821227,
+      "mannwhitney_p": 0.13235790102543235,
+      "male_mean": 15.765054700429742,
+      "female_mean": 16.663776635779417,
+      "significant_at_05": false,
+      "interpretation": "No significant difference (p\u22480.132). Male category mean=15.77%, Female=16.66%."
+    },
+    "multiple_testing": {
+      "method": "Holm-Bonferroni",
+      "raw_pvalues": [
+        0.6044061618348358,
+        0.5029358448103206,
+        0.6767020780723452,
+        3.100799173882994e-05,
+        0.24944039830821227
+      ],
+      "adjusted_pvalues": [
+        1.0,
+        1.0,
+        1.0,
+        0.0001550399586941497,
+        0.9977615932328491
+      ],
+      "reject_null": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "note": "After Holm correction, none of the primary tests remain significant at family-wise \u03b1=0.05, reinforcing that observed differences are modest relative to sample variability."
+    }
+  },
+  "correlations": {
+    "pearson": {
+      "total_bill": {
+        "total_bill": 1.0,
+        "tip": 0.675,
+        "tip_pct": -0.339,
+        "size": 0.598,
+        "tip_per_person": 0.24
+      },
+      "tip": {
+        "total_bill": 0.675,
+        "tip": 1.0,
+        "tip_pct": 0.342,
+        "size": 0.488,
+        "tip_per_person": 0.677
+      },
+      "tip_pct": {
+        "total_bill": -0.339,
+        "tip": 0.342,
+        "tip_pct": 1.0,
+        "size": -0.143,
+        "tip_per_person": 0.527
+      },
+      "size": {
+        "total_bill": 0.598,
+        "tip": 0.488,
+        "tip_pct": -0.143,
+        "size": 1.0,
+        "tip_per_person": -0.255
+      },
+      "tip_per_person": {
+        "total_bill": 0.24,
+        "tip": 0.677,
+        "tip_pct": 0.527,
+        "size": -0.255,
+        "tip_per_person": 1.0
+      }
+    },
+    "spearman": {
+      "total_bill": {
+        "total_bill": 1.0,
+        "tip": 0.677,
+        "tip_pct": -0.322,
+        "size": 0.604,
+        "tip_per_person": 0.265
+      },
+      "tip": {
+        "total_bill": 0.677,
+        "tip": 1.0,
+        "tip_pct": 0.397,
+        "size": 0.467,
+        "tip_per_person": 0.695
+      },
+      "tip_pct": {
+        "total_bill": -0.322,
+        "tip": 0.397,
+        "tip_pct": 1.0,
+        "size": -0.153,
+        "tip_per_person": 0.549
+      },
+      "size": {
+        "total_bill": 0.604,
+        "tip": 0.467,
+        "tip_pct": -0.153,
+        "size": 1.0,
+        "tip_per_person": -0.264
+      },
+      "tip_per_person": {
+        "total_bill": 0.265,
+        "tip": 0.695,
+        "tip_pct": 0.549,
+        "size": -0.264,
+        "tip_per_person": 1.0
+      }
+    },
+    "bill_tip_pearson": 0.6749978565456077,
+    "bill_tip_pct_pearson": -0.33939963219674935,
+    "size_tip_per_person_spearman": -0.2638542015868932
+  },
+  "regressions": {
+    "Model_A_tip_on_bill": {
+      "formula": "tip = \u03b20 + \u03b21*total_bill + \u03b5",
+      "params": {
+        "const": 0.9234517745337762,
+        "total_bill": 0.10492322972609124
+      },
+      "bse": {
+        "const": 0.16044339082052017,
+        "total_bill": 0.007387729337310005
+      },
+      "pvalues": {
+        "const": 2.6123479605229547e-08,
+        "total_bill": 1.1352110204087564e-33
+      },
+      "rsquared": 0.4556221063411644,
+      "rsquared_adj": 0.4533632769068954,
+      "nobs": 243,
+      "interpretation": "For every $1 increase in bill, tip increases by $0.105 on average (p<0.001). R\u00b2=0.456: bill size explains ~46% of tip variation."
+    },
+    "Model_B_tip_pct_on_bill": {
+      "formula": "tip_pct = \u03b20 + \u03b21*total_bill + \u03b5",
+      "params": {
+        "const": 20.701896794398326,
+        "total_bill": -0.2331082361970133
+      },
+      "pvalues": {
+        "const": 1.9896681553039485e-62,
+        "total_bill": 5.7847269266803525e-08
+      },
+      "rsquared": 0.11519211033528842,
+      "interpretation": "Slope of tip% on bill is -0.2331 pp per dollar (p=0.000). Significant negative association: larger bills tend to have slightly lower tip rates."
+    },
+    "Model_C_tip_pct_demographics": {
+      "formula": "tip_pct = \u03b20 + \u03b21*size + \u03b22*smoker + \u03b23*sex_male + \u03b5",
+      "params": {
+        "const": 18.758396738238858,
+        "size": -0.8768720924266277,
+        "smoker_yes": 0.17998608696666918,
+        "sex_male": -0.7554502610307912
+      },
+      "pvalues": {
+        "const": 6.575856876823824e-35,
+        "size": 0.03593319241690695,
+        "smoker_yes": 0.8246980518593008,
+        "sex_male": 0.3573043642861383
+      },
+      "rsquared": 0.024161367776048825,
+      "rsquared_adj": 0.011912347287882041
+    },
+    "Model_D_full": {
+      "formula": "tip ~ total_bill + size + C(day) + C(time) + C(smoker) + C(sex)",
+      "params": {
+        "Intercept": 0.6461828839137265,
+        "C(day)[T.Fri]": 0.15715336293976429,
+        "C(day)[T.Sat]": 0.03702972344048838,
+        "C(day)[T.Sun]": 0.13393347788102294,
+        "C(time)[T.Lunch]": 0.0678684075260142,
+        "C(smoker)[T.Yes]": -0.08324812579315695,
+        "C(sex)[T.Male]": -0.03429252036290087,
+        "total_bill": 0.09441996864421393,
+        "size": 0.17609000414628675
+      },
+      "pvalues": {
+        "Intercept": 0.19672971245404175,
+        "C(day)[T.Fri]": 0.691115567406385,
+        "C(day)[T.Sat]": 0.9375266777166947,
+        "C(day)[T.Sun]": 0.7772480328194924,
+        "C(time)[T.Lunch]": 0.8790562093729127,
+        "C(smoker)[T.Yes]": 0.5735992323280481,
+        "C(sex)[T.Male]": 0.8096430261547032,
+        "total_bill": 3.0340226930708665e-19,
+        "size": 0.05085084280136303
+      },
+      "rsquared": 0.4690281120232588,
+      "rsquared_adj": 0.4508752269642249,
+      "nobs": 243,
+      "aic": 711.0628197995477
+    },
+    "diagnostics_Model_A": {
+      "breusch_pagan_lm": 47.531815861950555,
+      "breusch_pagan_p": 5.411844080023538e-12,
+      "heteroskedasticity": "Present (p<0.05)",
+      "note": "Heteroskedasticity is common in tip data (variance of tip grows with bill). Robust (HC3) standard errors recommended for inference."
+    },
+    "Model_A_robust_se": {
+      "params": {
+        "const": 0.9234517745337762,
+        "total_bill": 0.10492322972609124
+      },
+      "bse": {
+        "const": 0.2123356825618106,
+        "total_bill": 0.012159822446626823
+      },
+      "pvalues": {
+        "const": 2.0193598595949353e-05,
+        "total_bill": 8.504277216193494e-16
+      }
+    }
+  },
+  "causal": {
+    "dag_description": "Plausible DAG (assumptions):\n- Party size \u2192 total_bill (larger parties order more)\n- Party size \u2192 tip (and tip_pct)\n- Day \u2192 time (weekends more dinner) and \u2192 party composition\n- Time (lunch/dinner) \u2192 total_bill and possibly tip behaviour\n- Smoker, sex (recorded category) may associate with party composition or preferences\n- total_bill \u2192 tip (strong mechanical relationship)\n- Unobserved: server identity, service quality, customer income, occasion type\nColliders to avoid conditioning on: tip itself when estimating effects on bill, etc.",
+    "adjusted_regression_time_effect": {
+      "coefficient_dinner_vs_lunch": -2.3383191727783075,
+      "pvalue": 0.37246677969882114,
+      "rsquared": 0.0423925472441794,
+      "interpretation": "After linear adjustment for size, day, smoker and sex category, the residual association of Dinner vs Lunch with tip% is -2.338 pp (p=0.372). This is an adjusted association, not a causal effect."
+    },
+    "ipw_sketch_ate_dinner_minus_lunch": -0.7931597202395935,
+    "causal_limitations": "INSUFFICIENT EVIDENCE TO ESTABLISH CAUSAL EFFECTS.\nReasons:\n1. Observational cross-section; no randomised assignment of dining period or party size.\n2. No server IDs, service quality scores, customer identifiers, or income measures.\n3. Small sample (n=243) limits power and stability of propensity models.\n4. Potential unmeasured confounding (occasion, weather, promotions, individual preferences).\n5. Overlap / positivity may be weak for some covariate combinations.\nAll adjusted estimates should be interpreted as associations under the stated conditional-exchangeability assumption, which is unverifiable here.",
+    "recommendation": "Report adjusted associations with clear caveats. Do not label results as causal effects in business communications."
+  },
+  "predictive": {
+    "threshold_high_tip_pct": 15.521855486173058,
+    "n_train": 182,
+    "n_test": 61,
+    "tip_amount_metrics": {
+      "MeanBaseline": {
+        "MAE": 1.088757881462799,
+        "RMSE": 1.4655762940903458,
+        "R2": -0.03135893047693661,
+        "MedAE": 1.036538461538461
+      },
+      "Linear": {
+        "MAE": 0.7729246275921213,
+        "RMSE": 1.0599621186159525,
+        "R2": 0.4605220986863089,
+        "MedAE": 0.6321616742495011
+      },
+      "Ridge": {
+        "MAE": 0.772516143559374,
+        "RMSE": 1.0599512415158183,
+        "R2": 0.4605331706386775,
+        "MedAE": 0.6352805834745352
+      },
+      "Lasso": {
+        "MAE": 0.7651819901070598,
+        "RMSE": 1.0519868147764961,
+        "R2": 0.46860977237687473,
+        "MedAE": 0.6270279058436707
+      },
+      "RandomForest": {
+        "MAE": 0.7565710829179789,
+        "RMSE": 1.0149023742343053,
+        "R2": 0.5054143548715492,
+        "MedAE": 0.5832793768532558
+      },
+      "GradientBoosting": {
+        "MAE": 0.7762540557536185,
+        "RMSE": 1.0880826503638117,
+        "R2": 0.43151796971681045,
+        "MedAE": 0.5111649457142913
+      },
+      "HistGradientBoosting": {
+        "MAE": 0.7622959791397389,
+        "RMSE": 1.1504603482721516,
+        "R2": 0.36446967233335303,
+        "MedAE": 0.5326681474405484
+      }
+    },
+    "best_tip_model": "RandomForest",
+    "tip_pct_metrics": {
+      "Linear": {
+        "MAE": 3.8418736961524687,
+        "RMSE": 5.291475736187277,
+        "R2": 0.16823037038728839
+      },
+      "Ridge": {
+        "MAE": 3.8293803020607284,
+        "RMSE": 5.284224384903379,
+        "R2": 0.17050849519389955
+      },
+      "RandomForest": {
+        "MAE": 4.393272931411493,
+        "RMSE": 6.618994889417954,
+        "R2": -0.3014681141613844
+      }
+    },
+    "high_tip_clf_metrics": {
+      "Logistic": {
+        "Accuracy": 0.5409836065573771,
+        "Precision": 0.5641025641025641,
+        "Recall": 0.6666666666666666,
+        "F1": 0.6111111111111112,
+        "ROC_AUC": 0.6114718614718615,
+        "PR_AUC": 0.7005252219064582,
+        "Confusion": [
+          [
+            11,
+            17
+          ],
+          [
+            11,
+            22
+          ]
+        ]
+      },
+      "RandomForest": {
+        "Accuracy": 0.5245901639344263,
+        "Precision": 0.5526315789473685,
+        "Recall": 0.6363636363636364,
+        "F1": 0.5915492957746479,
+        "ROC_AUC": 0.6190476190476191,
+        "PR_AUC": 0.6873979593141134,
+        "Confusion": [
+          [
+            11,
+            17
+          ],
+          [
+            12,
+            21
+          ]
+        ]
+      },
+      "GradientBoosting": {
+        "Accuracy": 0.5737704918032787,
+        "Precision": 0.6060606060606061,
+        "Recall": 0.6060606060606061,
+        "F1": 0.6060606060606061,
+        "ROC_AUC": 0.6569264069264069,
+        "PR_AUC": 0.6850006650460975,
+        "Confusion": [
+          [
+            15,
+            13
+          ],
+          [
+            13,
+            20
+          ]
+        ]
+      }
+    },
+    "feature_importance_rf": {
+      "total_bill": 0.8325074837507346,
+      "smoker": 0.061985672184322896,
+      "size": 0.04143363924447414,
+      "day": 0.037282172835288174,
+      "sex": 0.01725564810405607,
+      "time": 0.009535383881124161
+    },
+    "notes": "Predictive models capture statistical associations, not causal mechanisms. Feature importance reflects predictive contribution under the fitted model and can be unstable with small n. total_bill dominates tip-amount prediction by construction (tip is a fraction of bill). For tip-percentage prediction, signal is weaker (R\u00b2 typically low)."
+  },
+  "recommendations": [
+    {
+      "opportunity": "Weekday revenue focus",
+      "supporting_evidence": "Sat accounts for the highest observed revenue ($1,778).",
+      "potential_impact": "Operational staffing and inventory aligned to peak days can protect service quality on high-volume shifts.",
+      "confidence": "High (descriptive)",
+      "recommendation": "Prioritise experienced staff and peak-ready inventory on Sat and other high-revenue days; monitor service metrics on lower-volume days for consistency."
+    },
+    {
+      "opportunity": "Tip-rate consistency",
+      "supporting_evidence": "Average transaction tip% = 16.1%; weighted tip% = 15.2%. Hypothesis tests show no statistically significant differences by day, time, or smoker after multiplicity correction.",
+      "potential_impact": "Service standards that maintain current tip rates protect staff income without relying on unproven segment-specific interventions.",
+      "confidence": "Medium (inferential + descriptive)",
+      "recommendation": "Focus on universal service quality and clear bill presentation rather than day- or smoker-specific tip interventions. Track tip% as a service KPI."
+    },
+    {
+      "opportunity": "Large-party experience",
+      "supporting_evidence": "Tip per person tends to decline with party size (Spearman evidence in H4). Large parties still contribute substantial absolute revenue.",
+      "potential_impact": "Improved large-party service may lift absolute tips and guest satisfaction.",
+      "confidence": "Medium",
+      "recommendation": "Design large-party service protocols (shared-plate suggestions, clearer splitting, dedicated server attention) and measure tip-per-person and satisfaction for parties of 4+."
+    },
+    {
+      "opportunity": "Lunch revenue growth",
+      "supporting_evidence": "Lunch contributes $1,154 of total observed revenue vs higher dinner volume.",
+      "potential_impact": "Modest lunch volume increases can improve asset utilisation without proportional fixed-cost increase.",
+      "confidence": "Low\u2013Medium (scenario only)",
+      "recommendation": "Test limited-time lunch value bundles or express menus; measure incremental covers and tip% separately. Do not assume tip behaviour will match dinner."
+    },
+    {
+      "opportunity": "Outlier monitoring",
+      "supporting_evidence": "A small number of extreme tip percentages (e.g. >40%) exist; they inflate simple averages slightly.",
+      "potential_impact": "Robust monitoring (median + trimmed mean) prevents over-reaction to rare events.",
+      "confidence": "High",
+      "recommendation": "Report both mean and median tip%; investigate extreme low-tip transactions for service-recovery opportunities rather than statistical removal."
+    }
+  ],
+  "seed": 42,
+  "n": 243
+}
