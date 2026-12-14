@@ -1,0 +1,13 @@
+# Python dependencies for ppgraph_parametric_risk_workbench.ipynb
+# Use with Python 3.11; see environment.yml for the named Conda environment.
+ipython>=8.18,<10
+ipykernel>=6.28,<7
+jupyterlab>=4,<5
+matplotlib>=3.8,<4
+nbconvert>=7.16,<8
+nbformat>=5.10,<6
+numpy>=1.26,<2
+pandas>=2.1,<3
+requests>=2.31,<3
+scipy>=1.12,<2
+seaborn>=0.13,<1

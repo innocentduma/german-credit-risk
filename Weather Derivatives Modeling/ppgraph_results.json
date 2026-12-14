@@ -1,0 +1,504 @@
+{
+ "mode": "OPEN-METEO ERA5",
+ "mk": {
+  "S": 159.0,
+  "Z": 1.545680479993873,
+  "p": 0.12218175377680662,
+  "sen": 0.19519450800915317
+ },
+ "u": 33.1,
+ "n_clusters": 230,
+ "lam_hat": 5.111111111111111,
+ "sigma": 11.68985156954028,
+ "xi": -0.11065232606347525,
+ "A": 70.4,
+ "B": 81.5,
+ "miss_all": 0.01362779095942082,
+ "miss_tail": 0.35135135135135137,
+ "tail_to_reanalysis": 0.13513513513513514,
+ "rl50_boot": [
+  70.43848816029049,
+  90.57259307549852
+ ],
+ "rl50_prof": [
+  77.49397928654531,
+  93.18595485793512
+ ],
+ "pricing_table": {
+  "Compound Poisson\u2013GPD (MC)": {
+   "Pure premium / expected loss": 50120.5304746626,
+   "EL rate-on-line (%)": 5.0120530475,
+   "P(attach) = P(L>0) (%)": 9.542,
+   "P(exhaust) = P(L=Limit) (%)": 2.0725,
+   "Std. deviation sigma_L": 188261.6317050525,
+   "VaR 99%": 1000000.0,
+   "TVaR 99%": 1000000.0
+  },
+  "MC std. error": {
+   "Pure premium / expected loss": 398.6702337026,
+   "EL rate-on-line (%)": 0.0398670234,
+   "P(attach) = P(L>0) (%)": 0.0615596621,
+   "P(exhaust) = P(L=Limit) (%)": 0.0294114863,
+   "Std. deviation sigma_L": 850.8000038269,
+   "VaR 99%": 0.0,
+   "TVaR 99%": 0.0
+  },
+  "Historical burn cost": {
+   "Pure premium / expected loss": 58458.4584584584,
+   "EL rate-on-line (%)": 5.8458458458,
+   "P(attach) = P(L>0) (%)": 8.8888888889,
+   "P(exhaust) = P(L=Limit) (%)": 2.2222222222,
+   "Std. deviation sigma_L": 223247.8490195467,
+   "VaR 99%": 972252.2522522523,
+   "TVaR 99%": null
+  }
+ },
+ "burn": 58458.45845845844,
+ "burn_se": 33279.82441588774,
+ "vrf_anti": 1.0138383471617085,
+ "vrf_anti_cv": 58.24620763878209,
+ "cap_factor": 0.9848774749258649,
+ "ci": {
+  "('xi', 'Bayesian')": [
+   -0.1774289465639045,
+   0.03345819838827986
+  ],
+  "('xi', 'Bootstrap')": [
+   -0.22707332092729587,
+   -0.03798676484557494
+  ],
+  "('xi', 'Profile LR')": [
+   -0.19433247061304265,
+   0.007302362119268546
+  ],
+  "('sigma', 'Bayesian')": [
+   9.679115398703614,
+   13.475814539044084
+  ],
+  "('sigma', 'Bootstrap')": [
+   9.776616911087578,
+   13.864529717137946
+  ],
+  "('sigma', 'Profile LR')": [
+   9.89245654578042,
+   13.732933682878826
+  ],
+  "('lambda', 'Bayesian')": [
+   4.48623741172612,
+   5.793764891788168
+  ],
+  "('lambda', 'Bootstrap')": [
+   4.444444444444445,
+   5.733333333333333
+  ],
+  "('lambda', 'Profile LR')": [
+   4.4805958534822965,
+   5.799922183313878
+  ],
+  "('price', 'Bayesian')": [
+   25932.90271295732,
+   131011.17413919003
+  ],
+  "('price', 'Bootstrap')": [
+   5967.4630665986715,
+   111667.94045509279
+  ],
+  "('price', 'Profile LR')": [
+   21819.954883042705,
+   115441.92974526959
+  ]
+ },
+ "sbc": {
+  "parameter": {
+   "0": "log sigma",
+   "1": "xi"
+  },
+  "chi2_uniform_p": {
+   "0": 0.6993125709,
+   "1": 0.3397994165
+  },
+  "coverage_90": {
+   "0": 0.92,
+   "1": 0.9133333333
+  }
+ },
+ "rho_s": 0.9461444716750421,
+ "cop_fit": {
+  "Gaussian": {
+   "par": 0.9465880117947436,
+   "ll": 47.95340802749882,
+   "aic": -93.90681605499763,
+   "lamU": 0.0
+  },
+  "Gumbel": {
+   "par": 4.100014335398149,
+   "ll": 42.18092441822655,
+   "aic": -82.3618488364531,
+   "lamU": 0.8158091707419712
+  }
+ },
+ "best_cop": "Gaussian",
+ "daic": -11.544967218544528,
+ "basis": {
+  "FNR": {
+   "Simulated, Gaussian copula": 0.8325518957,
+   "Simulated, Gumbel copula": 0.8317862803,
+   "Historical 45 yrs": 0.8125
+  },
+  "FPR": {
+   "Simulated, Gaussian copula": 0.005208175,
+   "Simulated, Gumbel copula": 0.0046438842,
+   "Historical 45 yrs": 0.0
+  },
+  "TP": {
+   "Simulated, Gaussian copula": 0.08482,
+   "Simulated, Gumbel copula": 0.085445,
+   "Historical 45 yrs": 0.0666666667
+  },
+  "FN": {
+   "Simulated, Gaussian copula": 0.421725,
+   "Simulated, Gumbel copula": 0.42251,
+   "Historical 45 yrs": 0.2888888889
+  },
+  "FP": {
+   "Simulated, Gaussian copula": 0.00257,
+   "Simulated, Gumbel copula": 0.002285,
+   "Historical 45 yrs": 0.0
+  },
+  "TN": {
+   "Simulated, Gaussian copula": 0.490885,
+   "Simulated, Gumbel copula": 0.48976,
+   "Historical 45 yrs": 0.6444444444
+  },
+  "basis_RMSE": {
+   "Simulated, Gaussian copula": 167850.469366057,
+   "Simulated, Gumbel copula": 167168.4240334108,
+   "Historical 45 yrs": 206428.739837313
+  },
+  "spearman": {
+   "Simulated, Gaussian copula": 0.4013964883,
+   "Simulated, Gumbel copula": 0.4065584941,
+   "Historical 45 yrs": 0.4008327336
+  },
+  "P_event": {
+   "Simulated, Gaussian copula": 0.506545,
+   "Simulated, Gumbel copula": 0.507955,
+   "Historical 45 yrs": 0.3555555556
+  }
+ },
+ "ot_tab": {
+  "mean_W2sq": {
+   "Gaussian": 0.0219721352,
+   "Gumbel": 0.0227894652,
+   "Independence": 0.0844066925
+  },
+  "se": {
+   "Gaussian": 0.0007114411,
+   "Gumbel": 0.0007268316,
+   "Independence": 0.0017574323
+  }
+ },
+ "stress": {
+  "EL": {
+   "1. Base (fallback-protected)": 59374.9915805926,
+   "2. Naive dropna": 42563.6610491995,
+   "3. Upper-95% parameter bound": 97713.9349825445,
+   "4. Convective intensification": 123723.8922892699,
+   "5. Binary trigger (equal EL)": 59200.0
+  },
+  "MC s.e.": {
+   "1. Base (fallback-protected)": 594.1809194729,
+   "2. Naive dropna": 534.4258622031,
+   "3. Upper-95% parameter bound": 743.7926935445,
+   "4. Convective intensification": 929.3424507234,
+   "5. Binary trigger (equal EL)": 723.4361665038
+  },
+  "EL 5%-95% param. interval": {
+   "1. Base (fallback-protected)": "[14,852, 101,315]",
+   "2. Naive dropna": "[7,067, 80,327]",
+   "3. Upper-95% parameter bound": "n/a (single scenario)",
+   "4. Convective intensification": "[40,801, 217,387]",
+   "5. Binary trigger (equal EL)": "[9,133, 97,700]"
+  },
+  "RoL %": {
+   "1. Base (fallback-protected)": 5.9374991581,
+   "2. Naive dropna": 4.2563661049,
+   "3. Upper-95% parameter bound": 9.7713934983,
+   "4. Convective intensification": 12.3723892289,
+   "5. Binary trigger (equal EL)": 5.92
+  },
+  "P(attach) %": {
+   "1. Base (fallback-protected)": 10.568,
+   "2. Naive dropna": 8.064,
+   "3. Upper-95% parameter bound": 16.755,
+   "4. Convective intensification": 19.807,
+   "5. Binary trigger (equal EL)": 5.92
+  },
+  "P(exhaust) %": {
+   "1. Base (fallback-protected)": 2.84,
+   "2. Naive dropna": 1.823,
+   "3. Upper-95% parameter bound": 4.886,
+   "4. Convective intensification": 6.929,
+   "5. Binary trigger (equal EL)": 5.92
+  },
+  "sd(L)": {
+   "1. Base (fallback-protected)": 207955.2527865793,
+   "2. Naive dropna": 175059.3002264761,
+   "3. Upper-95% parameter bound": 262031.7399814096,
+   "4. Convective intensification": 295330.3068095117,
+   "5. Binary trigger (equal EL)": 235999.8240659717
+  },
+  "VaR99": {
+   "1. Base (fallback-protected)": 1000000.0,
+   "2. Naive dropna": 1000000.0,
+   "3. Upper-95% parameter bound": 1000000.0,
+   "4. Convective intensification": 1000000.0,
+   "5. Binary trigger (equal EL)": 1000000.0
+  },
+  "TVaR99": {
+   "1. Base (fallback-protected)": 1000000.0,
+   "2. Naive dropna": 1000000.0,
+   "3. Upper-95% parameter bound": 1000000.0,
+   "4. Convective intensification": 1000000.0,
+   "5. Binary trigger (equal EL)": 1000000.0
+  },
+  "\u0394EL vs base %": {
+   "1. Base (fallback-protected)": 0.0,
+   "2. Naive dropna": -28.3138238573,
+   "3. Upper-95% parameter bound": 64.5708612016,
+   "4. Convective intensification": 108.3771112983,
+   "5. Binary trigger (equal EL)": -0.2947227038
+  },
+  "EL sens. to +5% index bias %": {
+   "1. Base (fallback-protected)": 52.5152983669,
+   "2. Naive dropna": null,
+   "3. Upper-95% parameter bound": null,
+   "4. Convective intensification": null,
+   "5. Binary trigger (equal EL)": 53.4290540541
+  },
+  "RMS event payout error, 5% noise": {
+   "1. Base (fallback-protected)": 39722.1323214723,
+   "2. Naive dropna": null,
+   "3. Upper-95% parameter bound": null,
+   "4. Convective intensification": null,
+   "5. Binary trigger (equal EL)": 68077.1621030137
+  }
+ },
+ "naive_bias": {
+  "point": -0.27426888074939215,
+  "lo": -0.6512982831224456,
+  "hi": -0.05859232547671082,
+  "p_neg": 0.9833333333333333
+ },
+ "ns": {
+  "a": 2.452023871503334,
+  "b": 0.13321527343558295,
+  "xi": -0.14496343192831912,
+  "ll": -765.872421066699
+ },
+ "lrt_p": 0.003821412925090757,
+ "ns_price_diff": 2.7324061327008784,
+ "ns_diff_ci": [
+  1.0238981320117975,
+  6.567522689540777
+ ],
+ "blend": {
+  "FNR": {
+   "0.0": 0.8219330453,
+   "0.25": 0.820594344,
+   "0.5": 0.8199446801,
+   "0.75": 0.8199545235,
+   "1.0": 0.8205155969
+  },
+  "FPR": {
+   "0.0": 0.0052230995,
+   "0.25": 0.0042069323,
+   "0.5": 0.0038207887,
+   "0.75": 0.0035057769,
+   "1.0": 0.0034854536
+  },
+  "basis_RMSE": {
+   "0.0": 170040.5549489681,
+   "0.25": 169075.0105348694,
+   "0.5": 168553.8295882958,
+   "0.75": 167719.0844214802,
+   "1.0": 167299.4250814663
+  },
+  "spearman": {
+   "0.0": 0.4153627906,
+   "0.25": 0.4226483754,
+   "0.5": 0.4262188267,
+   "0.75": 0.4288396379,
+   "1.0": 0.4295789611
+  }
+ },
+ "triggers": {
+  "trigger": {
+   "0": "T1 Mann-Kendall p < 0.10",
+   "1": "T2 latest-year clusters outside Poisson 99% band",
+   "2": "T3 xi-hat outside previous-year 95% interval",
+   "3": "T4 tail missingness above 20% tolerance",
+   "4": "T5 |historical FNR - modelled FNR| > 0.15",
+   "5": "T6 year-on-year price change > 25%",
+   "6": "T7 trend in GPD scale (LRT p < 0.10)"
+  },
+  "current value": {
+   "0": "p = 0.122",
+   "1": "11 vs [0, 12]",
+   "2": "-0.111 vs -0.103 \u00b1 0.119",
+   "3": "35.1%",
+   "4": "0.81 vs 0.83",
+   "5": "+7.5%",
+   "6": "p = 0.00382"
+  },
+  "FIRED": {
+   "0": false,
+   "1": false,
+   "2": false,
+   "3": true,
+   "4": false,
+   "5": false,
+   "6": true
+  }
+ },
+ "neg_gmm": 0.032648679619952256,
+ "neg_kde": 0.0,
+ "neg_splice": 0.9098765675967795,
+ "kl_spearman": 0.7103970968596272,
+ "natgrad_table": {
+  "scenario": {
+   "0": "small-sample heavy tail (k=20, xi=0.5)",
+   "1": "small-sample heavy tail (k=20, xi=0.5)",
+   "2": "small-sample heavy tail (k=20, xi=0.5)",
+   "3": "small-sample heavy tail (k=20, xi=0.5)",
+   "4": "small-sample heavy tail (k=20, xi=0.5)",
+   "5": "small-sample heavy tail (k=20, xi=0.5)",
+   "6": "moderate (k=100, xi=0.2)",
+   "7": "moderate (k=100, xi=0.2)",
+   "8": "moderate (k=100, xi=0.2)",
+   "9": "moderate (k=100, xi=0.2)",
+   "10": "moderate (k=100, xi=0.2)",
+   "11": "moderate (k=100, xi=0.2)",
+   "12": "near boundary (k=25, xi=-0.35)",
+   "13": "near boundary (k=25, xi=-0.35)",
+   "14": "near boundary (k=25, xi=-0.35)",
+   "15": "near boundary (k=25, xi=-0.35)",
+   "16": "near boundary (k=25, xi=-0.35)",
+   "17": "near boundary (k=25, xi=-0.35)"
+  },
+  "start": {
+   "0": "poor start",
+   "1": "poor start",
+   "2": "poor start",
+   "3": "moment start",
+   "4": "moment start",
+   "5": "moment start",
+   "6": "poor start",
+   "7": "poor start",
+   "8": "poor start",
+   "9": "moment start",
+   "10": "moment start",
+   "11": "moment start",
+   "12": "poor start",
+   "13": "poor start",
+   "14": "poor start",
+   "15": "moment start",
+   "16": "moment start",
+   "17": "moment start"
+  },
+  "method": {
+   "0": "natural",
+   "1": "newton",
+   "2": "lbfgs",
+   "3": "natural",
+   "4": "newton",
+   "5": "lbfgs",
+   "6": "natural",
+   "7": "newton",
+   "8": "lbfgs",
+   "9": "natural",
+   "10": "newton",
+   "11": "lbfgs",
+   "12": "natural",
+   "13": "newton",
+   "14": "lbfgs",
+   "15": "natural",
+   "16": "newton",
+   "17": "lbfgs"
+  },
+  "median_iters": {
+   "0": 11.0,
+   "1": 12.0,
+   "2": 11.0,
+   "3": 7.5,
+   "4": 4.0,
+   "5": 7.0,
+   "6": 14.0,
+   "7": 10.0,
+   "8": 11.0,
+   "9": 5.0,
+   "10": 3.0,
+   "11": 5.0,
+   "12": 36.0,
+   "13": 23.0,
+   "14": 13.0,
+   "15": 29.0,
+   "16": 22.0,
+   "17": 7.0
+  },
+  "pct_optimum": {
+   "0": 46.0,
+   "1": 98.0,
+   "2": 99.3333333333,
+   "3": 96.6666666667,
+   "4": 98.0,
+   "5": 100.0,
+   "6": 98.6666666667,
+   "7": 100.0,
+   "8": 100.0,
+   "9": 100.0,
+   "10": 100.0,
+   "11": 100.0,
+   "12": 46.0,
+   "13": 46.0,
+   "14": 99.3333333333,
+   "15": 46.0,
+   "16": 46.0,
+   "17": 99.3333333333
+  }
+ },
+ "th_post": {
+  "frequency score (dispersion p)": {
+   "0.9": 0.0652984452,
+   "0.92": 0.2982263394,
+   "0.94": 0.7738962562,
+   "0.95": 0.727820033,
+   "0.96": 0.6640505956,
+   "0.97": 0.3359109997
+  },
+  "severity score (KS p)": {
+   "0.9": 0.3453149078,
+   "0.92": 0.3012910212,
+   "0.94": 0.2154870854,
+   "0.95": 0.1864261623,
+   "0.96": 0.1560551538,
+   "0.97": 0.2608897646
+  },
+  "shared posterior": {
+   "0.9": 0.037201727,
+   "0.92": 0.1482439985,
+   "0.94": 0.2751369546,
+   "0.95": 0.2238596384,
+   "0.96": 0.170971696,
+   "0.97": 0.1445859855
+  }
+ },
+ "site_corr": 0.9618910694383678,
+ "audit_summary": {
+  "hard_passed": 78,
+  "hard_total": 78,
+  "finding_met": 22,
+  "finding_total": 22,
+  "mode": "OPEN-METEO ERA5"
+ }
+}
