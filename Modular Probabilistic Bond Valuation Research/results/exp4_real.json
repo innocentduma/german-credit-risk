@@ -1,0 +1,181 @@
+{
+ "audit": {
+  "n_cases": 1218,
+  "n_panel_rows": 12651,
+  "n_firms": 1071,
+  "chapters": {
+   "11": 1190,
+   "7": 25,
+   "no order for relief": 3
+  },
+  "fy_sources": {
+   "fy1": {
+    "lopucki_actual": 1211,
+    "extrapolated": 7
+   },
+   "fy2": {
+    "extrapolated": 885,
+    "lopucki_actual": 333
+   },
+   "fy3": {
+    "extrapolated": 983,
+    "lopucki_actual": 235
+   }
+  },
+  "fy1_after_filing": 0,
+  "panel_after_filing": 0,
+  "filing_range": [
+   "1980-04-07",
+   "2022-12-11"
+  ],
+  "ratio_max_abs_diff": {
+   "leverage_fy1": 8.881784197001252e-16,
+   "roa_fy1": 8.881784197001252e-16,
+   "ebit_ta_fy1": 4.440892098500626e-16,
+   "sale_ta_fy1": 4.440892098500626e-16,
+   "int_coverage_fy1": 1.1368683772161603e-13
+  }
+ },
+ "profile": [
+  {
+   "sic_division": "B: Mining",
+   "n": 131,
+   "z_med": 0.3523,
+   "lev_med": 0.9167,
+   "roa_med": -0.178
+  },
+  {
+   "sic_division": "D: Manufacturing",
+   "n": 363,
+   "z_med": 1.1135,
+   "lev_med": 0.9593,
+   "roa_med": -0.1113
+  },
+  {
+   "sic_division": "E: Transportation, Communications, Electric, Gas",
+   "n": 199,
+   "z_med": 0.675,
+   "lev_med": 0.972,
+   "roa_med": -0.1341
+  },
+  {
+   "sic_division": "F: Wholesale Trade",
+   "n": 40,
+   "z_med": 2.1086,
+   "lev_med": 0.863,
+   "roa_med": -0.0901
+  },
+  {
+   "sic_division": "G: Retail Trade",
+   "n": 147,
+   "z_med": 2.0382,
+   "lev_med": 0.8884,
+   "roa_med": -0.0982
+  },
+  {
+   "sic_division": "H: Finance, Insurance, And Real Estate",
+   "n": 163,
+   "z_med": 0.304,
+   "lev_med": 0.9444,
+   "roa_med": -0.0293
+  },
+  {
+   "sic_division": "I: Services",
+   "n": 149,
+   "z_med": 0.7382,
+   "lev_med": 0.9637,
+   "roa_med": -0.1195
+  }
+ ],
+ "lev_prior": {
+  "median": 0.9394398853821799,
+  "q10": 0.6152702547202794,
+  "q90": 1.492635467382612,
+  "mean": 1.0119342008105174
+ },
+ "adapter": {
+  "duplicates_resolved": 5086,
+  "rows_pit_ok": 7327,
+  "rows_real_only": 1460,
+  "imputed_share": 0.8007370001364815,
+  "dropped_pit": 5324
+ },
+ "pathway": {
+  "features": [
+   "altman_z_fy1",
+   "leverage_fy1",
+   "roa_fy1",
+   "size_log_ta_fy1"
+  ],
+  "n7": 25,
+  "n": 1215,
+  "summary": {
+   "mean": {
+    "a": -4.19,
+    "b[0]": -0.795,
+    "b[1]": -0.759,
+    "b[2]": 0.859,
+    "b[3]": 0.208
+   },
+   "sd": {
+    "a": 0.234,
+    "b[0]": 0.326,
+    "b[1]": 0.308,
+    "b[2]": 0.336,
+    "b[3]": 0.165
+   },
+   "eti89_lb": {
+    "a": -4.577,
+    "b[0]": -1.316,
+    "b[1]": -1.27,
+    "b[2]": 0.318,
+    "b[3]": -0.062
+   },
+   "eti89_ub": {
+    "a": -3.826,
+    "b[0]": -0.309,
+    "b[1]": -0.287,
+    "b[2]": 1.427,
+    "b[3]": 0.461
+   },
+   "ess_bulk": {
+    "a": 663.521,
+    "b[0]": 360.185,
+    "b[1]": 366.168,
+    "b[2]": 587.459,
+    "b[3]": 740.289
+   },
+   "ess_tail": {
+    "a": 589.342,
+    "b[0]": 553.468,
+    "b[1]": 648.56,
+    "b[2]": 667.641,
+    "b[3]": 653.858
+   },
+   "r_hat": {
+    "a": 1.001,
+    "b[0]": 1.004,
+    "b[1]": 1.008,
+    "b[2]": 1.007,
+    "b[3]": 1.001
+   },
+   "mcse_mean": {
+    "a": 0.009,
+    "b[0]": 0.017,
+    "b[1]": 0.016,
+    "b[2]": 0.014,
+    "b[3]": 0.006
+   },
+   "mcse_sd": {
+    "a": 0.007,
+    "b[0]": 0.009,
+    "b[1]": 0.009,
+    "b[2]": 0.01,
+    "b[3]": 0.005
+   }
+  },
+  "max_rhat": 1.008,
+  "min_ess": 360.185,
+  "divergences": 0
+ }
+}

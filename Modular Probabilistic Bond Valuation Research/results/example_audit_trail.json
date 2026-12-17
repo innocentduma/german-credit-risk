@@ -1,0 +1,42 @@
+{
+ "timestamp": "2026-12-17T20:27:32",
+ "config": {
+  "seed": 3,
+  "bond": "fixed 6% 5y semiannual",
+  "r0": 0.035
+ },
+ "modules": [
+  {
+   "module": "pd_to_lambdaQ",
+   "version": "0.1",
+   "outputs": [
+    "lambda_q"
+   ],
+   "assumptions": [
+    "lambda_Q = -ln(1-PD_P) * pi (risk-premium ratio); pi from market, not default data"
+   ]
+  },
+  {
+   "module": "bond_value",
+   "version": "0.1",
+   "outputs": [
+    "price"
+   ],
+   "assumptions": [
+    "Q-measure Vasicek rates; Cox default; Beta recovery of face; RFV with lag"
+   ]
+  }
+ ],
+ "input_hashes": {
+  "pd_1y": "3154937df9681188",
+  "rp_ratio": "2e95470850adfaf9",
+  "rec_mean": "06a33b50ea0e0d41",
+  "rate_params": "70241d5ea914ca68"
+ },
+ "price_summary": {
+  "q05": 102.032271910833,
+  "q50": 105.79107226087281,
+  "q95": 110.45696083243104,
+  "mean": 105.75183935188761
+ }
+}
