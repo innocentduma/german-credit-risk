@@ -73,12 +73,24 @@ def validate_table(df: pd.DataFrame, table: str, check_pit: bool = True) -> pd.D
     missing = [c for c in spec.required if c not in df.columns]
     if missing:
         raise SchemaError(f"{table}: missing required columns {missing}")
+    null_required = [c for c in spec.required if df[c].isna().any()]
+    if null_required:
+        raise SchemaError(f"{table}: null values in required columns {null_required}")
+    if spec.key:
+        null_keys = [c for c in spec.key if c in df.columns and df[c].isna().any()]
+        if null_keys:
+            raise SchemaError(f"{table}: null values in key columns {null_keys}")
     if spec.key and all(k in df.columns for k in spec.key) and df.duplicated(list(spec.key)).any():
         raise SchemaError(f"{table}: duplicate keys on {spec.key}")
     if check_pit and "available_date" in df.columns:
         obs = "obs_date"
-        if obs in df.columns and (pd.to_datetime(df["available_date"]) < pd.to_datetime(df[obs])).any():
-            raise SchemaError(f"{table}: available_date earlier than obs_date (look-ahead leak in adapter)")
+        if obs in df.columns:
+            available = pd.to_datetime(df["available_date"], errors="coerce")
+            observed = pd.to_datetime(df[obs], errors="coerce")
+            if available.isna().any() or observed.isna().any():
+                raise SchemaError(f"{table}: invalid or missing observation/availability dates")
+            if (available < observed).any():
+                raise SchemaError(f"{table}: available_date earlier than obs_date (look-ahead leak in adapter)")
     if table == "recoveries" and ((df["recovery_pct_face"] < 0) | (df["recovery_pct_face"] > 3)).any():
         raise SchemaError("recoveries: recovery_pct_face outside [0, 3]; check units (fraction of face, not percent)")
     return df

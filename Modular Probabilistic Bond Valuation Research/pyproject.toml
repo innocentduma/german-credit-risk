@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bond-probabilistic"
+version = "0.1.0"
+description = "Modular probabilistic corporate bond valuation research prototype"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = [
+  "bond_probabilistic",
+  "bond_probabilistic.composition",
+  "bond_probabilistic.credit",
+  "bond_probabilistic.data",
+  "bond_probabilistic.experiments",
+  "bond_probabilistic.inference",
+  "bond_probabilistic.rates",
+  "bond_probabilistic.uncertainty",
+  "bond_probabilistic.validation",
+  "bond_probabilistic.valuation",
+]
+
+[tool.setuptools.package-dir]
+bond_probabilistic = "."
+"bond_probabilistic.composition" = "composition"
+"bond_probabilistic.credit" = "credit"
+"bond_probabilistic.data" = "data"
+"bond_probabilistic.experiments" = "experiments"
+"bond_probabilistic.inference" = "inference"
+"bond_probabilistic.rates" = "rates"
+"bond_probabilistic.uncertainty" = "uncertainty"
+"bond_probabilistic.validation" = "validation"
+"bond_probabilistic.valuation" = "valuation"

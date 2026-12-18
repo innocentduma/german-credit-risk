@@ -11,6 +11,7 @@ from bond_probabilistic.composition.consistency import log_linear_pool
 from bond_probabilistic.data.synthetic import make_synthetic_world
 from bond_probabilistic.data.schema import validate_table, SchemaError
 from bond_probabilistic.validation.metrics import spiegelhalter_z, crps_samples
+from bond_probabilistic.validation.backtests import label_forward_defaults
 from bond_probabilistic.uncertainty.sensitivity import sobol_indices
 
 Q = Vasicek(0.35, 0.035, 0.011)
@@ -122,6 +123,58 @@ def test_log_linear_pool_between():
 def test_schema_pit_guard():
     df = pd.DataFrame({"issuer_id": ["a"], "obs_date": [pd.Timestamp("2020-12-31")], "available_date": [pd.Timestamp("2020-01-01")], "sector": ["D"], "country": ["US"]})
     with pytest.raises(SchemaError): validate_table(df, "issuer_panel")
+
+def test_schema_rejects_invalid_availability_dates():
+    df = pd.DataFrame({"issuer_id": ["a"], "obs_date": [pd.Timestamp("2020-12-31")], "available_date": [pd.NaT], "sector": ["D"], "country": ["US"]})
+    with pytest.raises(SchemaError, match="null values in required columns"):
+        validate_table(df, "issuer_panel")
+
+def test_forward_default_labels_use_calendar_horizon_and_censoring():
+    obs = pd.DataFrame({
+        "issuer_id": ["event", "no_event", "censored"],
+        "obs_date": pd.to_datetime(["2020-01-31"] * 3),
+        "censor_date": pd.to_datetime(["2020-02-01", "2021-01-31", "2020-12-31"]),
+    })
+    defaults = pd.DataFrame({
+        "issuer_id": ["event"],
+        "default_date": pd.to_datetime(["2020-02-01"]),
+    })
+    labelled = label_forward_defaults(obs, defaults)
+    assert labelled["default_flag_next_12m"].astype("object").tolist() == [1, 0, pd.NA]
+
+def test_forward_default_labels_do_not_mark_previously_defaulted_issuer_as_control():
+    obs = pd.DataFrame({
+        "issuer_id": ["already_defaulted"],
+        "obs_date": pd.to_datetime(["2021-01-31"]),
+        "censor_date": pd.to_datetime(["2022-01-31"]),
+    })
+    defaults = pd.DataFrame({
+        "issuer_id": ["already_defaulted"],
+        "default_date": pd.to_datetime(["2020-12-01"]),
+    })
+    labelled = label_forward_defaults(obs, defaults)
+    assert pd.isna(labelled.loc[0, "default_flag_next_12m"])
+
+def test_vendor_adapter_derives_and_checks_publication_date(tmp_path):
+    from bond_probabilistic.data.adapters import FieldMap, load_csv_tables
+
+    pd.DataFrame({
+        "issuer": ["a"],
+        "reported": ["2020-01-01"],
+        "sector": ["D"],
+        "country": ["US"],
+    }).to_csv(tmp_path / "issuers.csv", index=False)
+    mapped = load_csv_tables(
+        tmp_path,
+        {"issuer_panel": FieldMap({
+            "issuer_id": "issuer",
+            "obs_date": "reported",
+            "sector": "sector",
+            "country": "country",
+        }, publication_lag_days=45)},
+        {"issuer_panel": "issuers.csv"},
+    )["issuer_panel"]
+    assert mapped.loc[0, "available_date"] == pd.Timestamp("2020-02-15")
 
 def test_synthetic_reproducible():
     a = make_synthetic_world(3, 200, 8)["issuer_panel"]; b = make_synthetic_world(3, 200, 8)["issuer_panel"]; pd.testing.assert_frame_equal(a, b)

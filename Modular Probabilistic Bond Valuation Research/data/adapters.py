@@ -20,13 +20,21 @@ class FieldMap:
     publication_lag_days: int = 90  # assumption for statements with no explicit release date
 
     def apply(self, raw: pd.DataFrame, table: str) -> pd.DataFrame:
+        if self.publication_lag_days < 0:
+            raise ValueError("publication_lag_days must be non-negative")
         spec = TABLES[table]
         out = pd.DataFrame(index=raw.index)
         for canon, vendor in self.columns.items():
             if vendor not in raw.columns:
                 raise KeyError(f"vendor column '{vendor}' (for '{canon}') not in extract")
             out[canon] = raw[vendor]
+        if table == "issuer_panel" and "available_date" not in out and "obs_date" in out:
+            out["available_date"] = pd.to_datetime(out["obs_date"], errors="coerce") + pd.Timedelta(
+                days=self.publication_lag_days
+            )
         for canon, fn in self.transforms.items():
+            if canon not in out:
+                raise KeyError(f"cannot transform unmapped canonical column '{canon}'")
             out[canon] = fn(out[canon])
         missing = [c for c in spec.required if c not in out.columns]
         if missing:
@@ -43,14 +51,33 @@ class VendorAdapter:
     def load(self, raw_tables: Mapping[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
         out = {}
         for table, raw in raw_tables.items():
+            if table not in TABLES:
+                raise KeyError(f"unknown canonical table '{table}'")
+            if table not in self.maps:
+                raise KeyError(f"no FieldMap configured for canonical table '{table}'")
             df = self.maps[table].apply(raw, table)
             for c in df.columns:
                 if c.endswith("_date"):
                     df[c] = pd.to_datetime(df[c], errors="coerce")
-            if table == "issuer_panel" and "available_date" not in df:
-                df["available_date"] = df["obs_date"] + pd.Timedelta(days=self.maps[table].publication_lag_days)
             out[table] = validate_table(df, table)
         return out
+
+
+def load_csv_tables(
+    directory: str | Path,
+    maps: Mapping[str, FieldMap],
+    filenames: Mapping[str, str] | None = None,
+) -> dict[str, pd.DataFrame]:
+    """Load CSV exports and map them into canonical tables without guessing vendor fields."""
+    root = Path(directory)
+    raw_tables = {}
+    for table in maps:
+        filename = (filenames or {}).get(table, f"{table}.csv")
+        path = root / filename
+        if not path.is_file():
+            raise FileNotFoundError(f"missing CSV for canonical table '{table}': {path}")
+        raw_tables[table] = pd.read_csv(path, low_memory=False)
+    return VendorAdapter(maps).load(raw_tables)
 
 
 def normalise_rating(r: pd.Series) -> pd.Series:
