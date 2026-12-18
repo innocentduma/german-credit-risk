@@ -176,6 +176,72 @@ def test_vendor_adapter_derives_and_checks_publication_date(tmp_path):
     )["issuer_panel"]
     assert mapped.loc[0, "available_date"] == pd.Timestamp("2020-02-15")
 
+def test_osbap_query_includes_credit_and_available_liquidity_fields():
+    from bond_probabilistic.data.osbap import _build_query
+
+    query, optional = _build_query(
+        "hf://datasets/OpenBondAssetPricing/CorporateBonds/monthly/main.parquet",
+        {
+            "cusip", "permno", "date", "cs", "ret_vw", "dur",
+            "tmt", "age", "size", "illiq", "roll", "tvol",
+        },
+        "2010-01-01",
+        "2020-01-01",
+        1.0,
+    )
+    assert "cs AS credit_spread" in query
+    assert "ret_vw AS bond_return" in query
+    assert "illiq AS amihud_illiq" in query
+    assert "date < DATE '2020-01-01'" in query
+    assert optional == ["illiq", "roll", "tvol"]
+
+def test_osbap_extractor_streams_and_reports_source_schema(monkeypatch, tmp_path):
+    import sys
+    import types
+    from bond_probabilistic.data.osbap import extract_osbap_monthly
+
+    queries = []
+    class Result:
+        def __init__(self, query):
+            self.query = query
+        def fetchdf(self):
+            return pd.DataFrame({"column_name": [
+                "cusip", "permno", "date", "cs", "ret_vw", "dur",
+                "tmt", "age", "size", "illiq", "n_trades",
+            ]})
+        def fetchone(self):
+            return (123,)
+
+    class Connection:
+        def execute(self, query):
+            queries.append(query)
+            return Result(query)
+        def close(self):
+            pass
+
+    monkeypatch.setitem(
+        sys.modules, "duckdb", types.SimpleNamespace(connect=lambda **kwargs: Connection())
+    )
+    result = extract_osbap_monthly(
+        tmp_path / "osbap.parquet",
+        source="hf://datasets/OpenBondAssetPricing/CorporateBonds/monthly/test.parquet",
+    )
+    assert result["rows_written"] == 123
+    assert "amihud_illiq" in result["optional_liquidity_columns"]
+    assert "trade_count" in result["optional_liquidity_columns"]
+    assert any(query.startswith("COPY (SELECT") for query in queries)
+
+def test_osbap_extractor_does_not_replace_existing_output_by_default(tmp_path):
+    from bond_probabilistic.data.osbap import extract_osbap_monthly
+
+    source = tmp_path / "local.parquet"
+    source.touch()
+    source.touch()
+    output = tmp_path / "already-there.parquet"
+    output.touch()
+    with pytest.raises(FileExistsError, match="output already exists"):
+        extract_osbap_monthly(output, source=source)
+
 def test_synthetic_reproducible():
     a = make_synthetic_world(3, 200, 8)["issuer_panel"]; b = make_synthetic_world(3, 200, 8)["issuer_panel"]; pd.testing.assert_frame_equal(a, b)
 
