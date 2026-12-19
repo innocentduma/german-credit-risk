@@ -10,8 +10,11 @@ Python 3.11+. From the repository root:
 Run experiments from this project directory; outputs are written under its `results/` folder:
 
     python -m bond_probabilistic.experiments.run_exp1_hazard
+    python -m bond_probabilistic.experiments.run_exp3_pricing
     python -m bond_probabilistic.experiments.run_exp3b_sobol_and_real
     python -m bond_probabilistic.experiments.run_exp4_real --case-csv /path/to/predictors_case_level.csv --panel-csv /path/to/predictors_panel_long.csv
+
+`run_exp3b_sobol_and_real` is standalone and writes its Sobol output to `results/exp3b_sobol.json`; it does not require `run_exp3_pricing` or a pre-existing results file.
 
 ## Extract bond-level OSBAP data
 Install the optional DuckDB extractor and stream the monthly OSBAP panel directly from the public Hugging Face mirror:
